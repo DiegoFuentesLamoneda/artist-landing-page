@@ -422,23 +422,34 @@ a:hover {
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: var(--space-lg) var(--space-xl);
+    gap: var(--space-md) var(--space-lg);
 }
 
-/* Grayscale + slightly faded = a quiet signal that doesn't shout over the hero.
-   filter: grayscale(1) removes colour; opacity dims it. Both animate on hover. */
+/* Each logo sits on a uniform white "chip": a fixed-height rounded card with
+   padding. This normalises logos from different sources (dark, light, colour)
+   into one consistent, legible set on the dark background. */
+.trustbar__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 3.5rem;
+    padding: var(--space-xs) var(--space-lg);
+    background-color: #fff;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition);
+}
+
+/* A small lift on hover — a moment of life, still no JavaScript. */
+.trustbar__item:hover {
+    transform: translateY(-3px);
+}
+
+/* The logo scales to fit inside its chip without stretching. */
 .trustbar__logo {
-    height: 2rem;                                /* uniform logo height */
+    max-height: 2rem;
     width: auto;
-    filter: grayscale(1);
-    opacity: 0.7;
-    transition: filter var(--transition), opacity var(--transition);
-}
-
-/* On hover, bring a logo to full colour — a small moment of life, still no JS. */
-.trustbar__item:hover .trustbar__logo {
-    filter: grayscale(0);
-    opacity: 1;
+    object-fit: contain;
 }
 
 /* --- About layout (bio + photo) -------------------------------------------
@@ -464,12 +475,14 @@ a:hover {
    white backdrop into a clean, intentional "studio card". */
 .about__photo {
     width: 100%;
-    /* Show only the TOP half of the photo (head-to-waist) for a professional,
-       headshot-style crop. object-fit: cover + object-position: top keep the
-       head anchored and drop the legs; the 3:2 box shows ~the top half. */
-    aspect-ratio: 3 / 2;
+    /* Professional head-to-torso crop. object-position 55% moves the frame
+       right to centre on the subject (he stands right-of-frame, so this trims
+       the empty white on the left); 18% moves it down, trimming the white above
+       his head and revealing more of the torso. The 5:4 box shows a bit more
+       vertically than a strict half. */
+    aspect-ratio: 5 / 4;
     object-fit: cover;
-    object-position: 50% top;
+    object-position: 55% 18%;
     border-radius: var(--radius-lg);
     border: 1px solid var(--color-border);
     box-shadow: var(--shadow-md);
