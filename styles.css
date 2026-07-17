@@ -25,23 +25,26 @@
    (Developers call these "CSS variables" / "design tokens".)
    ============================================================================ */
 :root {
-    /* --- Color palette (dark theme) ------------------------------------------
-       Chosen for a modern, "games industry" feel and checked for WCAG AA
-       contrast (>= 4.5:1 for body text) against the dark backgrounds. */
-    --color-bg:          #0b1020;   /* page background (deep navy)              */
-    --color-bg-alt:      #0f1628;   /* alternating section background          */
-    --color-surface:     #161d33;   /* cards, raised surfaces                  */
-    --color-border:      #27314f;   /* hairline borders / dividers             */
+    /* --- Color palette (game-economy theme) ----------------------------------
+       Drawn from the "economy world" banner (assets/economy-world-banner.png):
+       a deep-violet world lit by holographic-blue UI, gold coins and magenta
+       gems. All body-text colours are checked for WCAG AA contrast (>= 4.5:1)
+       against the dark backgrounds. */
+    --color-bg:          #130d2b;   /* page background (deep violet)            */
+    --color-bg-alt:      #1a1240;   /* alternating section background          */
+    --color-surface:     #241a4f;   /* cards, raised surfaces                  */
+    --color-border:      #392b6b;   /* hairline borders / dividers             */
 
-    --color-text:        #eef2f8;   /* primary text (near-white) — high contrast */
-    --color-text-muted:  #aab7cd;   /* secondary text — still AA on the bg     */
+    --color-text:        #f3eefc;   /* primary text (near-white) — high contrast */
+    --color-text-muted:  #b9addb;   /* secondary text (muted lavender) — AA    */
 
-    --color-accent:      #5b93ff;   /* brand accent (electric blue)            */
-    --color-accent-strong:#3f7cff;  /* accent hover / stronger state           */
-    --color-accent-soft: #1b2748;   /* faint accent-tinted fill                */
-    --color-money:       #7ee787;   /* secondary accent (economy green)        */
+    --color-accent:      #6a8dff;   /* brand accent (holographic blue)         */
+    --color-accent-strong:#8aa6ff;  /* accent hover — lighter, pops on dark    */
+    --color-accent-soft: #221a45;   /* faint accent-tinted fill                */
+    --color-gold:        #ffc24b;   /* economy accent (coins & chests gold)    */
+    --color-gem:         #e368ff;   /* tertiary pop (magenta gem)              */
     --color-whatsapp:    #25d366;   /* WhatsApp brand green                    */
-    --color-on-accent:   #06122e;   /* text placed on top of an accent fill    */
+    --color-on-accent:   #0d0722;   /* text placed on top of an accent fill    */
 
     /* --- Typography ----------------------------------------------------------
        System font stack: fast, self-contained, no external download. It uses
