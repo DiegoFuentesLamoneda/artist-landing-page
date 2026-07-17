@@ -146,7 +146,7 @@ links · whether you have screenshots/videos ready or want placeholders for now.
 - [x] Block 1 — Semantic HTML skeleton
 - [x] Block 2 — Content
 - [x] Block 3 — CSS foundation
-- [ ] Block 4 — Layout (nav + full-height + hero)
+- [x] Block 4 — Layout (nav + full-height + hero)
 - [ ] Block 5 — Components (BEM)
 - [ ] Block 6 — Responsive + a11y + SEO
 - [ ] Block 7 — Motion (bonus)

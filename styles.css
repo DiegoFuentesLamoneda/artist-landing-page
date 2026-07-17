@@ -200,3 +200,141 @@ a:hover {
 .accent {
     color: var(--color-accent);
 }
+
+
+/* ============================================================================
+   4. LAYOUT  (navigation bar, full-height sections, hero)
+   This block positions the big building blocks of the page: the bar at the top,
+   the full-screen sections, and the arrangement of the hero (cover) screen.
+   Look & feel of the small pieces (buttons, stat strip, cards) comes in Block 5.
+   ============================================================================ */
+
+/* --- Skip link -------------------------------------------------------------
+   A keyboard-only shortcut that jumps straight to the main content. It sits
+   hidden off-screen and only appears when focused with the Tab key. */
+.skip-link {
+    position: absolute;
+    top: var(--space-xs);
+    left: var(--space-xs);
+    z-index: 100;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    transform: translateY(-150%);   /* tucked above the top edge */
+    transition: transform var(--transition);
+}
+
+/* When a keyboard user tabs to it, slide it into view. */
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+/* --- Header (the bar) ------------------------------------------------------
+   position: sticky keeps the bar pinned to the top as the visitor scrolls. */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* --- Navigation -----------------------------------------------------------
+   Flexbox lays the brand and the link list out in a row and pushes them to
+   opposite ends. flex-wrap lets the links drop below the brand on very narrow
+   phones instead of overflowing (our no-JS answer to a hamburger menu). */
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm) var(--space-lg);
+    max-width: var(--container);
+    margin: 0 auto;                              /* centre the bar's contents */
+    padding: var(--space-sm) var(--space-lg);
+}
+
+.nav__brand {
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+/* The links themselves sit in a row with even spacing. */
+.nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md) var(--space-lg);
+}
+
+.nav__link {
+    color: var(--color-text-muted);
+    transition: color var(--transition);
+}
+
+.nav__link:hover {
+    color: var(--color-text);
+}
+
+/* --- Section scaffolding --------------------------------------------------
+   Every section fills at least the screen height and centres its content in a
+   readable column. This gives the "one full screen per section" feel from the
+   plan. Sections alternate background colour for visual rhythm. */
+.section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: var(--container);
+    margin: 0 auto;                              /* centre the column */
+    padding: var(--space-2xl) var(--space-lg);
+}
+
+/* Alternate the background of every other section for gentle contrast.
+   (:nth-of-type(even) targets the 2nd, 4th… <section> on the page.) */
+.section:nth-of-type(even) {
+    background-color: var(--color-bg-alt);
+}
+
+/* Small uppercase label that introduces each section. */
+.section__eyebrow,
+.hero__eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-accent);
+    margin-bottom: var(--space-sm);
+}
+
+/* Space below every section title so the body doesn't crowd it. */
+.section__title {
+    margin-bottom: var(--space-lg);
+}
+
+/* --- Hero (the cover screen) ----------------------------------------------
+   The first thing visitors see. Its pieces are stacked vertically and given
+   breathing room; the scroll cue is pushed to the bottom. */
+.hero {
+    gap: var(--space-md);
+}
+
+.hero__lead {
+    font-size: var(--fs-md);
+    margin-bottom: var(--space-md);
+}
+
+/* The call-to-action buttons sit in a row and wrap on small screens. */
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+}
+
+/* The downward scroll cue, nudged away from the content above it. */
+.hero__scroll {
+    margin-top: var(--space-xl);
+    font-size: var(--fs-lg);
+    color: var(--color-text-muted);
+}
