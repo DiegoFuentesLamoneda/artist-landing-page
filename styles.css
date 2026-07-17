@@ -338,3 +338,49 @@ a:hover {
     font-size: var(--fs-lg);
     color: var(--color-text-muted);
 }
+
+/* --- Trust bar (the "trusted by" logo strip) ------------------------------
+   A thin credibility band under the hero. NOT full-height: it's a slim strip.
+   Content is centred in the same readable column width as the sections. */
+.trustbar {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    text-align: center;
+}
+
+/* Small, quiet caption above the logos. */
+.trustbar__label {
+    margin: 0 auto var(--space-md);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+}
+
+/* Logos sit in one centred row and wrap onto a second line on narrow screens. */
+.trustbar__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-lg) var(--space-xl);
+}
+
+/* Grayscale + slightly faded = a quiet signal that doesn't shout over the hero.
+   filter: grayscale(1) removes colour; opacity dims it. Both animate on hover. */
+.trustbar__logo {
+    height: 2rem;                                /* uniform logo height */
+    width: auto;
+    filter: grayscale(1);
+    opacity: 0.7;
+    transition: filter var(--transition), opacity var(--transition);
+}
+
+/* On hover, bring a logo to full colour — a small moment of life, still no JS. */
+.trustbar__item:hover .trustbar__logo {
+    filter: grayscale(0);
+    opacity: 1;
+}
