@@ -280,11 +280,11 @@ a:hover {
 }
 
 /* --- Section scaffolding --------------------------------------------------
-   Every section fills at least the screen height and centres its content in a
-   readable column. This gives the "one full screen per section" feel from the
-   plan. Sections alternate background colour for visual rhythm. */
+   Sections size to their CONTENT (with generous padding) rather than filling
+   the whole screen — this keeps the page compact and quick to read, so visitors
+   reach the contact / WhatsApp CTAs faster. The hero keeps its full-height
+   cover (set separately below). Sections alternate background for rhythm. */
 .section {
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -326,6 +326,7 @@ a:hover {
     position: relative;
     overflow: hidden;
     max-width: none;
+    min-height: 100vh;                           /* full-screen cover (only the hero) */
     /* Static fallback: the banner shows if the video can't play (or is hidden
        for reduced-motion users below). The overlay still sits on top of it. */
     background: var(--color-bg) url("assets/economy-world-banner.png") center / cover no-repeat;
@@ -463,6 +464,12 @@ a:hover {
    white backdrop into a clean, intentional "studio card". */
 .about__photo {
     width: 100%;
+    /* Show only the TOP half of the photo (head-to-waist) for a professional,
+       headshot-style crop. object-fit: cover + object-position: top keep the
+       head anchored and drop the legs; the 3:2 box shows ~the top half. */
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: 50% top;
     border-radius: var(--radius-lg);
     border: 1px solid var(--color-border);
     box-shadow: var(--shadow-md);
@@ -514,8 +521,11 @@ a:hover {
     color: var(--color-on-accent);
 }
 
-/* Ghost: outlined, quieter — for the secondary action. */
+/* Ghost: the quieter SECONDARY action. It has a subtle filled surface (not
+   fully transparent) so it clearly reads as a button, with an outline that
+   lights up on hover. */
 .button--ghost {
+    background-color: var(--color-surface);
     border-color: var(--color-border);
     color: var(--color-text);
 }
