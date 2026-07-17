@@ -472,3 +472,228 @@ a:hover {
 /* Give the text and skills sensible flex sizes so the row balances. */
 .about__text  { flex: 3 1 320px; }
 .about__skills { flex: 1 1 200px; }
+
+
+/* ============================================================================
+   5. COMPONENTS  (BEM)
+   The reusable, self-contained pieces of the interface: buttons, the stat
+   strip, skill chips, the game mosaic, portfolio cards and the footer. Each is
+   named block__element--modifier and built from the site style settings.
+   ============================================================================ */
+
+/* --- Buttons --------------------------------------------------------------
+   One shared ".button" base; modifiers change only the colours. Pill-shaped,
+   they lift slightly on hover for a bit of life (no JavaScript). */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-lg);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform var(--transition), background-color var(--transition),
+                border-color var(--transition), color var(--transition);
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+/* Primary: solid holographic-blue fill — the main call to action. */
+.button--primary {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.button--primary:hover {
+    background-color: var(--color-accent-strong);
+    color: var(--color-on-accent);
+}
+
+/* Ghost: outlined, quieter — for the secondary action. */
+.button--ghost {
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.button--ghost:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent-strong);
+}
+
+/* WhatsApp: the brand green, with dark text for contrast. */
+.button--whatsapp {
+    background-color: var(--color-whatsapp);
+    color: #06210f;
+}
+
+.button--whatsapp:hover {
+    background-color: #1fb356;
+    color: #06210f;
+}
+
+/* --- Stat strip (hero credibility numbers) --------------------------------
+   A row of quick facts. The big value is gold — the "coins" of the economy
+   theme — so the numbers pop; the label sits quietly beneath it. */
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg) var(--space-2xl);
+    margin-top: var(--space-lg);
+}
+
+.stats__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+}
+
+.stats__value {
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-gold);
+}
+
+.stats__label {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+}
+
+/* --- Skill chips ----------------------------------------------------------
+   The list of expertise areas, shown as pill "chips" that wrap onto new rows. */
+.about__skills-title {
+    margin-bottom: var(--space-md);
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.skills__item {
+    padding: var(--space-2xs) var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    font-size: var(--fs-sm);
+}
+
+/* --- Portfolio subtitles --------------------------------------------------
+   Space each block's h3 away from what precedes it, with a gold accent bar. */
+.portfolio__subtitle {
+    margin: var(--space-xl) 0 var(--space-md);
+    padding-left: var(--space-sm);
+    border-left: 3px solid var(--color-gold);
+}
+
+/* --- Game mosaic ----------------------------------------------------------
+   A responsive grid of square game icons. auto-fill + minmax lets the grid
+   fit as many columns as the width allows, so it reflows on any screen with
+   no media queries. Icons lift and glow on hover. */
+.mosaic {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.mosaic--games {
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+}
+
+.mosaic__icon {
+    width: 100%;
+    aspect-ratio: 1 / 1;                          /* keep icons perfectly square */
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    transition: transform var(--transition), border-color var(--transition);
+}
+
+.mosaic__item:hover .mosaic__icon {
+    transform: translateY(-4px) scale(1.03);
+    border-color: var(--color-accent);
+}
+
+/* --- Portfolio cards (simulations / work samples) -------------------------
+   A responsive grid of media cards. auto-fit makes them share the row and grow
+   to fill it. Each card is a raised surface with the media on top and a caption
+   below. */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-lg);
+    margin-top: var(--space-md);
+}
+
+.card {
+    overflow: hidden;                            /* clip the media to the rounded corners */
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-md);
+}
+
+.card__figure {
+    margin: 0;
+}
+
+.card__media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.card__caption {
+    padding: var(--space-md) var(--space-lg);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+}
+
+/* --- Contact actions ------------------------------------------------------ */
+.contact__lead {
+    margin-bottom: var(--space-lg);
+}
+
+.contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+/* --- Footer --------------------------------------------------------------- */
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md) var(--space-lg);
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-lg);
+    border-top: 1px solid var(--color-border);
+}
+
+.site-footer__copy {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+}
+
+.site-footer__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+}
+
+.site-footer__link {
+    color: var(--color-text-muted);
+}
+
+.site-footer__link:hover {
+    color: var(--color-accent-strong);
+}
