@@ -432,8 +432,8 @@ a:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 3.5rem;
-    padding: var(--space-xs) var(--space-lg);
+    height: 5.25rem;
+    padding: var(--space-sm) var(--space-xl);
     background-color: #fff;
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-md);
@@ -445,9 +445,10 @@ a:hover {
     transform: translateY(-3px);
 }
 
-/* The logo scales to fit inside its chip without stretching. */
+/* The logo scales to fit inside its chip without stretching. Sized larger for
+   readability (~50% bigger than the first pass). */
 .trustbar__logo {
-    max-height: 2rem;
+    max-height: 3rem;
     width: auto;
     object-fit: contain;
 }
