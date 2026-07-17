@@ -316,10 +316,62 @@ a:hover {
 }
 
 /* --- Hero (the cover screen) ----------------------------------------------
-   The first thing visitors see. Its pieces are stacked vertically and given
-   breathing room; the scroll cue is pushed to the bottom. */
+   The first thing visitors see. A muted background video plays behind a dark
+   violet overlay; the real content sits on top in a centred column.
+   position: relative makes it the anchor for the absolutely-placed video and
+   overlay. overflow: hidden clips the video to the hero. max-width: none makes
+   the hero full-bleed (the video spans the whole screen width, unlike the other
+   width-limited sections). */
 .hero {
+    position: relative;
+    overflow: hidden;
+    max-width: none;
+    /* Static fallback: the banner shows if the video can't play (or is hidden
+       for reduced-motion users below). The overlay still sits on top of it. */
+    background: var(--color-bg) url("assets/economy-world-banner.png") center / cover no-repeat;
+}
+
+/* Respect visitors who ask their OS for less motion: hide the moving video and
+   let the static banner background above stand in. No JavaScript needed. */
+@media (prefers-reduced-motion: reduce) {
+    .hero__video {
+        display: none;
+    }
+}
+
+/* The video fills the hero and is cropped to cover it (never stretched). It
+   sits at the very back (z-index 0). */
+.hero__video {
+    position: absolute;
+    inset: 0;                        /* stretch to all four edges */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* A translucent dark-violet wash over the video: keeps text readable (WCAG)
+   while letting the motion show through. Slightly darker at the bottom. */
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg,
+        rgba(19, 13, 43, 0.74) 0%,
+        rgba(19, 13, 43, 0.90) 100%);
+}
+
+/* The real hero content, layered above the video + overlay. Stacked in a
+   centred, width-limited column with comfortable spacing. */
+.hero__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
     gap: var(--space-md);
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
 }
 
 .hero__lead {

@@ -51,6 +51,22 @@
           services than just a name). The name lives in the nav, footer and About.
         -->
         <section id="home" class="section hero" aria-labelledby="hero-title">
+            <!--
+              BACKGROUND VIDEO. Purely decorative ambience, so it is muted, plays
+              and loops on its own, and is hidden from screen readers. autoplay +
+              muted + loop + playsinline are plain HTML attributes — NO JavaScript.
+              poster = the still frame shown while the video loads (we reuse the
+              banner). The overlay <div> sits on top and darkens the video so the
+              text keeps its WCAG-AA contrast.
+            -->
+            <video class="hero__video" autoplay muted loop playsinline
+                   poster="assets/economy-world-banner.png" aria-hidden="true" tabindex="-1">
+                <source src="assets/hero-background.mp4" type="video/mp4">
+            </video>
+            <div class="hero__overlay" aria-hidden="true"></div>
+
+            <!-- hero__inner holds the real content, layered above the video. -->
+            <div class="hero__inner">
             <p class="hero__eyebrow">Senior Economy Designer · Data &amp; Product Analytics</p>
             <h1 id="hero-title" class="hero__title">I turn player data into game economies that scale.</h1>
             <p class="hero__lead">
@@ -92,6 +108,7 @@
             <a class="hero__scroll" href="#about" aria-label="Scroll to the About section">
                 <span aria-hidden="true">&#8595;</span>
             </a>
+            </div><!-- /.hero__inner -->
         </section>
 
         <!--
