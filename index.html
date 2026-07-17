@@ -36,7 +36,6 @@
             <!-- A menu is a LIST of links. Career was intentionally dropped (portfolio, not CV). -->
             <ul class="nav__list">
                 <li class="nav__item"><a class="nav__link" href="#about">About</a></li>
-                <li class="nav__item"><a class="nav__link" href="#portfolio">Portfolio</a></li>
                 <li class="nav__item"><a class="nav__link" href="#contact">Contact</a></li>
             </ul>
         </nav>
@@ -78,7 +77,7 @@
             <div class="hero__actions">
                 <!-- Primary CTA points at Contact — the main goal is capturing leads. -->
                 <a class="button button--primary" href="#contact">Let's work together</a>
-                <a class="button button--ghost" href="#portfolio">See my work</a>
+                <a class="button button--ghost" href="#about">More about me</a>
             </div>
 
             <!--
@@ -138,6 +137,12 @@
           establish who Diego is and what he brings.
         -->
         <section id="about" class="section about" aria-labelledby="about-title">
+            <!-- Decorative, on-theme flourishes (see the .deco rules). aria-hidden
+                 so screen readers skip them; they're purely visual. -->
+            <span class="deco deco--a1" aria-hidden="true">🪙</span>
+            <span class="deco deco--a2" aria-hidden="true">💎</span>
+            <span class="deco deco--a3" aria-hidden="true">🎮</span>
+
             <p class="section__eyebrow">About me</p>
             <h2 id="about-title" class="section__title">Data-driven economies, explained.</h2>
 
@@ -184,64 +189,16 @@
         </section>
 
         <!--
-          ------------------------------- PORTFOLIO -------------------------------
-          This section shows the WORK: things Diego has actually done. (The
-          companies he's worked for already appear in the trust bar under the
-          hero, so they're intentionally not repeated here.)
-          Two blocks:
-            (a) Games shipped — a mosaic of game icons.
-            (b) Simulations   — cards with screenshots / videos.
-          Images are placeholders in assets/ for now (easy to swap later).
-        -->
-        <section id="portfolio" class="section portfolio" aria-labelledby="portfolio-title">
-            <p class="section__eyebrow">Portfolio</p>
-            <h2 id="portfolio-title" class="section__title">A selection of my work.</h2>
-
-            <!-- (a) GAMES SHIPPED — a mosaic of game icons. -------------------- -->
-            <h3 class="portfolio__subtitle">Some of the games I've shipped</h3>
-            <!-- Replace src + alt with real game icons/names as you add them to assets/. -->
-            <ul class="mosaic mosaic--games" aria-label="A selection of games I have shipped">
-                <li class="mosaic__item"><img class="mosaic__icon" src="assets/game-1.png" alt="[[Game 1 name]]" width="120" height="120"></li>
-                <li class="mosaic__item"><img class="mosaic__icon" src="assets/game-2.png" alt="[[Game 2 name]]" width="120" height="120"></li>
-                <li class="mosaic__item"><img class="mosaic__icon" src="assets/game-3.png" alt="[[Game 3 name]]" width="120" height="120"></li>
-                <li class="mosaic__item"><img class="mosaic__icon" src="assets/game-4.png" alt="[[Game 4 name]]" width="120" height="120"></li>
-                <li class="mosaic__item"><img class="mosaic__icon" src="assets/game-5.png" alt="[[Game 5 name]]" width="120" height="120"></li>
-                <li class="mosaic__item"><img class="mosaic__icon" src="assets/game-6.png" alt="[[Game 6 name]]" width="120" height="120"></li>
-            </ul>
-
-            <!-- (b) SIMULATIONS / WORK SAMPLES --------------------------------- -->
-            <h3 class="portfolio__subtitle">Simulations &amp; work samples</h3>
-            <!--
-              Each sample is an <article> (self-contained content). A <figure> pairs the
-              media with its <figcaption>. Screenshots and a video, placeholders for now.
-            -->
-            <div class="cards">
-                <article class="card">
-                    <figure class="card__figure">
-                        <img class="card__media" src="assets/sim-1.png" alt="[[Describe what this economy simulation screenshot shows]]" width="640" height="360">
-                        <figcaption class="card__caption">[[Short caption — e.g. Sinks &amp; faucets model for a Match-3 live game.]]</figcaption>
-                    </figure>
-                </article>
-
-                <article class="card">
-                    <figure class="card__figure">
-                        <!-- <video> is native HTML (no JS). controls = play/pause UI; poster = still frame. -->
-                        <video class="card__media" controls poster="assets/sim-2-poster.png" width="640" height="360">
-                            <source src="assets/sim-2.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                        <figcaption class="card__caption">[[Short caption — e.g. Walkthrough of a pricing / offer simulation.]]</figcaption>
-                    </figure>
-                </article>
-            </div>
-        </section>
-
-        <!--
           -------------------------------- CONTACT --------------------------------
           The conversion point. Two low-friction ways to reach out: email and WhatsApp
           (no phone calls). Both are plain links — no JavaScript needed.
         -->
         <section id="contact" class="section contact" aria-labelledby="contact-title">
+            <!-- On-theme decorations (coins, gems, treasure). Purely visual. -->
+            <span class="deco deco--c1" aria-hidden="true">💰</span>
+            <span class="deco deco--c2" aria-hidden="true">💎</span>
+            <span class="deco deco--c3" aria-hidden="true">🪙</span>
+
             <p class="section__eyebrow">Contact</p>
             <h2 id="contact-title" class="section__title">Have a game that needs an economy?</h2>
             <p class="contact__lead">

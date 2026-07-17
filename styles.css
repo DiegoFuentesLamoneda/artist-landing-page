@@ -285,12 +285,15 @@ a:hover {
    reach the contact / WhatsApp CTAs faster. The hero keeps its full-height
    cover (set separately below). Sections alternate background for rhythm. */
 .section {
+    position: relative;                          /* anchor for the gaming decorations */
+    overflow: hidden;                            /* keep decorations inside the section */
+    z-index: 0;                                  /* stacking context: decos sit behind content */
     display: flex;
     flex-direction: column;
     justify-content: center;
     max-width: var(--container);
     margin: 0 auto;                              /* centre the column */
-    padding: var(--space-2xl) var(--space-lg);
+    padding: var(--space-xl) var(--space-lg);    /* tighter vertical rhythm (more compact) */
 }
 
 /* Alternate the background of every other section for gentle contrast.
@@ -326,7 +329,8 @@ a:hover {
     position: relative;
     overflow: hidden;
     max-width: none;
-    min-height: 100vh;                           /* full-screen cover (only the hero) */
+    min-height: 72vh;                            /* tall cover, but short enough that the
+                                                    trust-bar logos peek in without scrolling */
     /* Static fallback: the banner shows if the video can't play (or is hidden
        for reduced-motion users below). The overlay still sits on top of it. */
     background: var(--color-bg) url("assets/economy-world-banner.png") center / cover no-repeat;
@@ -422,7 +426,7 @@ a:hover {
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: var(--space-md) var(--space-lg);
+    gap: var(--space-sm) var(--space-md);
 }
 
 /* Each logo sits on a uniform white "chip": a fixed-height rounded card with
@@ -432,8 +436,8 @@ a:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 5.25rem;
-    padding: var(--space-sm) var(--space-xl);
+    height: 4rem;
+    padding: var(--space-sm) var(--space-md);
     background-color: #fff;
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-md);
@@ -445,10 +449,9 @@ a:hover {
     transform: translateY(-3px);
 }
 
-/* The logo scales to fit inside its chip without stretching. Sized larger for
-   readability (~50% bigger than the first pass). */
+/* The logo scales to fit inside its chip without stretching. */
 .trustbar__logo {
-    max-height: 3rem;
+    max-height: 2.15rem;
     width: auto;
     object-fit: contain;
 }
@@ -566,7 +569,7 @@ a:hover {
 .stats {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-lg) var(--space-2xl);
+    gap: var(--space-md) var(--space-xl);
     margin-top: var(--space-lg);
 }
 
@@ -577,7 +580,9 @@ a:hover {
 }
 
 .stats__value {
-    font-size: var(--fs-xl);
+    /* Slightly smaller than section titles so all four stats fit on one row
+       (keeps the hero compact). Still big and bold in economy gold. */
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
     font-weight: 700;
     line-height: 1;
     color: var(--color-gold);
@@ -608,76 +613,9 @@ a:hover {
     font-size: var(--fs-sm);
 }
 
-/* --- Portfolio subtitles --------------------------------------------------
-   Space each block's h3 away from what precedes it, with a gold accent bar. */
-.portfolio__subtitle {
-    margin: var(--space-xl) 0 var(--space-md);
-    padding-left: var(--space-sm);
-    border-left: 3px solid var(--color-gold);
-}
-
-/* --- Game mosaic ----------------------------------------------------------
-   A responsive grid of square game icons. auto-fill + minmax lets the grid
-   fit as many columns as the width allows, so it reflows on any screen with
-   no media queries. Icons lift and glow on hover. */
-.mosaic {
-    display: grid;
-    gap: var(--space-md);
-}
-
-.mosaic--games {
-    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
-}
-
-.mosaic__icon {
-    width: 100%;
-    aspect-ratio: 1 / 1;                          /* keep icons perfectly square */
-    object-fit: cover;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-border);
-    background-color: var(--color-surface);
-    transition: transform var(--transition), border-color var(--transition);
-}
-
-.mosaic__item:hover .mosaic__icon {
-    transform: translateY(-4px) scale(1.03);
-    border-color: var(--color-accent);
-}
-
-/* --- Portfolio cards (simulations / work samples) -------------------------
-   A responsive grid of media cards. auto-fit makes them share the row and grow
-   to fill it. Each card is a raised surface with the media on top and a caption
-   below. */
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--space-lg);
-    margin-top: var(--space-md);
-}
-
-.card {
-    overflow: hidden;                            /* clip the media to the rounded corners */
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background-color: var(--color-surface);
-    box-shadow: var(--shadow-md);
-}
-
-.card__figure {
-    margin: 0;
-}
-
-.card__media {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-}
-
-.card__caption {
-    padding: var(--space-md) var(--space-lg);
-    font-size: var(--fs-sm);
-    color: var(--color-text-muted);
-}
+/* (The Portfolio section — game mosaic and simulation cards — was removed to
+   keep the page focused: About flows straight into Contact. Its component
+   styles were removed with it.) */
 
 /* --- Contact actions ------------------------------------------------------ */
 .contact__lead {
@@ -721,3 +659,44 @@ a:hover {
 .site-footer__link:hover {
     color: var(--color-accent-strong);
 }
+
+
+/* ============================================================================
+   6. GAMING DECORATIONS
+   Playful, on-theme flourishes (coins, gems, chests…) scattered in the section
+   backgrounds — a nod to the game-economy world of the hero banner. They are
+   decorative emoji: aria-hidden so screen readers ignore them, pointer-events
+   disabled so they never block clicks, and placed BEHIND the content (z-index)
+   at low opacity so they add atmosphere without hurting readability.
+   ============================================================================ */
+.deco {
+    position: absolute;
+    z-index: -1;                                 /* behind the section's text */
+    opacity: 0.3;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+    /* --rot is each item's resting tilt; the float animation keeps it. */
+    transform: rotate(var(--rot, 0deg));
+    animation: deco-float 5s ease-in-out infinite alternate;
+}
+
+/* A gentle up-and-down bob. Keeps the resting rotation via the CSS variable. */
+@keyframes deco-float {
+    from { transform: translateY(0)      rotate(var(--rot, 0deg)); }
+    to   { transform: translateY(-14px)  rotate(var(--rot, 0deg)); }
+}
+
+/* Accessibility: hold still for visitors who ask their OS for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    .deco { animation: none; }
+}
+
+/* Per-item placement, size, tilt and a staggered start so they don't bob in
+   unison. (a* = About section, c* = Contact section.) */
+.deco--a1 { top: 12%;    right: 7%;  font-size: 3.5rem; --rot: -12deg; animation-delay: 0s;   }
+.deco--a2 { bottom: 14%; left: 5%;   font-size: 3rem;   --rot: 8deg;   animation-delay: 0.8s; }
+.deco--a3 { top: 48%;    right: 15%; font-size: 2.3rem; --rot: -6deg;  animation-delay: 1.5s; }
+.deco--c1 { top: 16%;    left: 8%;   font-size: 3.2rem; --rot: 10deg;  animation-delay: 0.3s; }
+.deco--c2 { bottom: 16%; right: 9%;  font-size: 3.6rem; --rot: -10deg; animation-delay: 1s;   }
+.deco--c3 { top: 40%;    right: 24%; font-size: 2.3rem; --rot: 6deg;   animation-delay: 1.7s; }
