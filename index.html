@@ -1,226 +1,204 @@
 <!DOCTYPE html>
 <!--
   ============================================================================
-  index.html — Personal landing page for a Senior Economy Designer.
+  index.html — Landing page for Diego Fuentes Lamoneda, Senior Economy Designer.
 
-  BLOCK 1: Semantic HTML skeleton.
-  The goal here is STRUCTURE, not looks or final wording. We use semantic
-  HTML5 tags so the page has meaning for:
-    • screen readers (accessibility)
-    • search engines / AI crawlers (SEO & GEO)
-  Real content is added in Block 2; styling in Block 3+.
+  Purpose: sell freelance/consulting services and capture contacts (lead-gen).
+  It is a PORTFOLIO, not a CV — it showcases the games & studios worked with,
+  not a role-by-role history.
 
-  Placeholders look like [[This]] — they get replaced with real data in Block 2.
+  BLOCK 2: real content added (structure was built in Block 1).
+  Styling comes in Block 3+. Image/video files are still placeholders in assets/.
+
+  Sections: Hero → About → Portfolio → Contact.
   ============================================================================
 -->
 <html lang="en">
 <!-- lang="en" tells browsers & screen readers the page is in English (a WCAG rule). -->
 
 <head>
-    <!-- charset first: how bytes map to characters. UTF-8 supports every language/emoji. -->
     <meta charset="UTF-8">
-
-    <!-- Makes the site scale correctly on phones instead of showing a zoomed-out desktop. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- The browser-tab title. Full SEO meta tags (description, Open Graph…) come in Block 6. -->
-    <title>Personal Landing Page — Senior Economy Designer</title>
-
-    <!-- One external stylesheet, linked as the template README recommends. -->
+    <title>Diego Fuentes Lamoneda — Senior Economy Designer for F2P Mobile Games</title>
+    <!-- Full SEO meta tags + Schema.org come in Block 6. -->
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <!--
-      SKIP LINK (accessibility):
-      The very first focusable element. A keyboard/screen-reader user can press
-      Tab then Enter to jump straight past the nav to the main content, instead
-      of tabbing through every menu link. It's visually hidden until focused (CSS later).
-    -->
+    <!-- Accessibility: first focusable element; lets keyboard users skip the nav. -->
     <a class="skip-link" href="#main">Skip to main content</a>
 
-    <!--
-      ========================= HEADER + NAVIGATION =========================
-      <header> = the page's top banner. <nav> = a block of navigation links.
-      A screen reader announces this as a "navigation" landmark the user can jump to.
-    -->
+    <!-- ========================= HEADER + NAVIGATION ========================= -->
     <header class="site-header">
         <nav class="nav" aria-label="Primary">
-            <!--
-              aria-label="Primary" names this navigation ("Primary navigation") so that,
-              if the page had more than one <nav>, assistive tech could tell them apart.
-            -->
+            <a class="nav__brand" href="#home">Diego Fuentes Lamoneda</a>
 
-            <!-- Brand / logo link that returns to the top (the hero has id="home"). -->
-            <a class="nav__brand" href="#home">[[Your Name]]</a>
-
-            <!--
-              A menu is a LIST of links — using <ul>/<li> is the semantically correct,
-              screen-reader-friendly way (the slides show this exact pattern).
-              Each link is an in-page anchor (#id) to a section below.
-            -->
+            <!-- A menu is a LIST of links. Career was intentionally dropped (portfolio, not CV). -->
             <ul class="nav__list">
                 <li class="nav__item"><a class="nav__link" href="#about">About</a></li>
-                <li class="nav__item"><a class="nav__link" href="#career">Career</a></li>
                 <li class="nav__item"><a class="nav__link" href="#portfolio">Portfolio</a></li>
                 <li class="nav__item"><a class="nav__link" href="#contact">Contact</a></li>
             </ul>
         </nav>
     </header>
 
-    <!--
-      ============================= MAIN CONTENT =============================
-      <main> = the one, unique, primary content region of the page.
-      There must be exactly one per page. The skip link above points here.
-    -->
+    <!-- ============================= MAIN CONTENT ============================= -->
     <main id="main">
 
         <!--
           -------------------------------- HERO --------------------------------
-          The "book cover": the first thing visitors see and the welcome section.
-          It holds the single <h1> of the whole page (the most important heading).
-
-          aria-labelledby links this section to its heading's id, so assistive tech
-          announces the section using that heading's text.
+          The cover: the single <h1> is a value proposition (stronger for selling
+          services than just a name). The name lives in the nav, footer and About.
         -->
         <section id="home" class="section hero" aria-labelledby="hero-title">
-            <p class="hero__eyebrow">[[Senior Economy Designer · F2P Mobile Games]]</p>
-            <h1 id="hero-title" class="hero__title">[[Short, punchy headline about what you do]]</h1>
-            <p class="hero__lead">[[One or two sentences: your value in plain language.]]</p>
+            <p class="hero__eyebrow">Senior Economy Designer · Data &amp; Product Analytics</p>
+            <h1 id="hero-title" class="hero__title">I turn player data into game economies that scale.</h1>
+            <p class="hero__lead">
+                12+ years and 50+ shipped titles designing the currencies, sinks and
+                monetization that keep free-to-play games profitable. I help mobile studios
+                turn player behavior into confident, data-backed economy decisions.
+            </p>
 
-            <!-- Call-to-action buttons. They're links styled as buttons (they navigate, not submit). -->
             <div class="hero__actions">
-                <a class="button button--primary" href="#portfolio">See my work</a>
-                <a class="button button--ghost" href="#contact">Get in touch</a>
+                <!-- Primary CTA points at Contact — the main goal is capturing leads. -->
+                <a class="button button--primary" href="#contact">Let's work together</a>
+                <a class="button button--ghost" href="#portfolio">See my work</a>
             </div>
 
-            <!-- A small visual "scroll down" cue pointing at the next section. -->
+            <!--
+              CREDIBILITY STAT STRIP.
+              A list of quick facts that build trust at a glance. Each item pairs a
+              big value with a small label.
+            -->
+            <ul class="stats" aria-label="Career highlights">
+                <li class="stats__item">
+                    <span class="stats__value">12+</span>
+                    <span class="stats__label">Years experience</span>
+                </li>
+                <li class="stats__item">
+                    <span class="stats__value">50+</span>
+                    <span class="stats__label">Games shipped</span>
+                </li>
+                <li class="stats__item">
+                    <span class="stats__value">Match-3 → MMORPG</span>
+                    <span class="stats__label">Genres covered</span>
+                </li>
+                <li class="stats__item">
+                    <span class="stats__value">Web2 + Web3</span>
+                    <span class="stats__label">Both worlds</span>
+                </li>
+            </ul>
+
             <a class="hero__scroll" href="#about" aria-label="Scroll to the About section">
                 <span aria-hidden="true">&#8595;</span>
-                <!-- aria-hidden hides the decorative arrow from screen readers; the aria-label speaks instead. -->
             </a>
         </section>
 
         <!--
           -------------------------------- ABOUT --------------------------------
-          A short bio plus a list of skills. h2 = a section heading one level below the h1.
+          The story + skills. This replaces a Career section: it's enough to
+          establish who Diego is and what he brings.
         -->
         <section id="about" class="section about" aria-labelledby="about-title">
             <p class="section__eyebrow">About me</p>
-            <h2 id="about-title" class="section__title">[[About section headline]]</h2>
+            <h2 id="about-title" class="section__title">Data-driven economies, explained.</h2>
 
             <div class="about__body">
                 <div class="about__text">
-                    <p>[[Paragraph 1 — who you are and what you do.]]</p>
-                    <p>[[Paragraph 2 — what you care about / your approach.]]</p>
+                    <p>
+                        I'm Diego Fuentes Lamoneda — a Senior Economy Designer and data analyst
+                        with 12+ years in F2P mobile and gaming. I own the full loop:
+                        large-dataset SQL exploration, hypothesis-driven experimentation, and
+                        the dashboards and economic models that ship to product, engineering
+                        and business teams.
+                    </p>
+                    <p>
+                        I translate player behavior into explainable metrics, scalable economic
+                        models and revenue strategies — from soft-launch to live-ops — and I'm an
+                        early adopter of AI-assisted workflows for rapid prototyping and
+                        analyst-grade insight. If you need an economy that feels generous to
+                        players and stays healthy for the business, let's talk.
+                    </p>
                 </div>
 
-                <!-- Skills are a list. A heading + <ul> keeps it meaningful, not just styled text. -->
                 <div class="about__skills">
                     <h3 class="about__skills-title">Areas of expertise</h3>
                     <ul class="skills">
-                        <li class="skills__item">[[Skill 1]]</li>
-                        <li class="skills__item">[[Skill 2]]</li>
-                        <li class="skills__item">[[Skill 3]]</li>
-                        <li class="skills__item">[[Skill 4]]</li>
-                        <li class="skills__item">[[Skill 5]]</li>
+                        <li class="skills__item">Data &amp; Analytics</li>
+                        <li class="skills__item">F2P Monetization</li>
+                        <li class="skills__item">Economy Simulation</li>
+                        <li class="skills__item">SQL &amp; Dashboards</li>
+                        <li class="skills__item">A/B Experimentation</li>
+                        <li class="skills__item">Product Strategy</li>
                     </ul>
                 </div>
             </div>
         </section>
 
         <!--
-          -------------------------------- CAREER --------------------------------
-          A work history. Because order matters (most recent first), we use an
-          ORDERED list <ol>. Each role is a <li> with a <time> element for the dates,
-          which is machine-readable (good for SEO).
-        -->
-        <section id="career" class="section career" aria-labelledby="career-title">
-            <p class="section__eyebrow">Career</p>
-            <h2 id="career-title" class="section__title">[[Career section headline]]</h2>
-
-            <ol class="timeline">
-                <li class="timeline__item">
-                    <!-- datetime="2022" is the machine-readable value; the text is what humans see. -->
-                    <time class="timeline__date" datetime="[[2022]]">[[2022 — Present]]</time>
-                    <h3 class="timeline__role">[[Role title]]</h3>
-                    <p class="timeline__org">[[Studio name]]</p>
-                    <p class="timeline__desc">[[What you did / owned there.]]</p>
-                </li>
-                <li class="timeline__item">
-                    <time class="timeline__date" datetime="[[2019]]">[[2019 — 2022]]</time>
-                    <h3 class="timeline__role">[[Role title]]</h3>
-                    <p class="timeline__org">[[Studio name]]</p>
-                    <p class="timeline__desc">[[What you did / owned there.]]</p>
-                </li>
-                <li class="timeline__item">
-                    <time class="timeline__date" datetime="[[2017]]">[[2017 — 2019]]</time>
-                    <h3 class="timeline__role">[[Role title]]</h3>
-                    <p class="timeline__org">[[Studio name]]</p>
-                    <p class="timeline__desc">[[What you did / owned there.]]</p>
-                </li>
-            </ol>
-        </section>
-
-        <!--
           ------------------------------- PORTFOLIO -------------------------------
-          Two blocks:
-            (a) "Games I've worked on" — a mosaic/grid of game icons (images).
-            (b) "Simulations" — cards showing screenshots and videos of your work.
+          The heart of the site: the games and studios worked with, plus samples.
+          Three blocks:
+            (a) Studios & companies — a mosaic of company logos.
+            (b) Games shipped        — a mosaic of game icons.
+            (c) Simulations          — cards with screenshots / videos.
+          Images are placeholders in assets/ for now (easy to swap later).
         -->
         <section id="portfolio" class="section portfolio" aria-labelledby="portfolio-title">
             <p class="section__eyebrow">Portfolio</p>
-            <h2 id="portfolio-title" class="section__title">[[Portfolio section headline]]</h2>
+            <h2 id="portfolio-title" class="section__title">Games &amp; studios I've worked with.</h2>
 
-            <!-- (a) GAMES MOSAIC ------------------------------------------------ -->
-            <h3 class="portfolio__subtitle">Games I've worked on</h3>
+            <!-- (a) STUDIOS & COMPANIES ---------------------------------------- -->
+            <h3 class="portfolio__subtitle">Studios &amp; companies</h3>
             <!--
-              A grid of game icons is a list of images. Every <img> MUST have alt text
-              describing it (WCAG). For a logo, the alt is the game's name.
-              Replace the src paths with real icons placed in assets/ (Block 2).
+              A mosaic of logos = a list of images. Every <img> needs alt text; for a
+              logo, the alt is the company name. Real names are used (from the CV);
+              swap each src for the real logo file in assets/ when ready.
             -->
-            <ul class="mosaic" aria-label="Games I have contributed to">
-                <li class="mosaic__item">
-                    <img class="mosaic__icon" src="assets/game-1.png" alt="[[Game 1 name]] logo" width="120" height="120">
-                </li>
-                <li class="mosaic__item">
-                    <img class="mosaic__icon" src="assets/game-2.png" alt="[[Game 2 name]] logo" width="120" height="120">
-                </li>
-                <li class="mosaic__item">
-                    <img class="mosaic__icon" src="assets/game-3.png" alt="[[Game 3 name]] logo" width="120" height="120">
-                </li>
-                <li class="mosaic__item">
-                    <img class="mosaic__icon" src="assets/game-4.png" alt="[[Game 4 name]] logo" width="120" height="120">
-                </li>
+            <ul class="mosaic mosaic--logos" aria-label="Studios and companies I have worked with">
+                <li class="mosaic__item"><img class="mosaic__logo" src="assets/studio-ea.png"             alt="Electronic Arts"    width="160" height="80"></li>
+                <li class="mosaic__item"><img class="mosaic__logo" src="assets/studio-dapper.png"         alt="Dapper Labs"        width="160" height="80"></li>
+                <li class="mosaic__item"><img class="mosaic__logo" src="assets/studio-illuvium.png"       alt="Illuvium"           width="160" height="80"></li>
+                <li class="mosaic__item"><img class="mosaic__logo" src="assets/studio-gameplay-galaxy.png" alt="Gameplay Galaxy"   width="160" height="80"></li>
+                <li class="mosaic__item"><img class="mosaic__logo" src="assets/studio-nexxyo.png"         alt="Nexxyo Labs"        width="160" height="80"></li>
+                <li class="mosaic__item"><img class="mosaic__logo" src="assets/studio-lab-cave.png"       alt="Lab Cave"           width="160" height="80"></li>
+                <li class="mosaic__item"><img class="mosaic__logo" src="assets/studio-vpg.png"            alt="Village People Games" width="160" height="80"></li>
             </ul>
 
-            <!-- (b) SIMULATIONS / WORK SAMPLES ---------------------------------- -->
+            <!-- (b) GAMES SHIPPED ---------------------------------------------- -->
+            <h3 class="portfolio__subtitle">Games I've shipped</h3>
+            <!-- Replace src + alt with real game icons/names as you add them to assets/. -->
+            <ul class="mosaic mosaic--games" aria-label="A selection of games I have shipped">
+                <li class="mosaic__item"><img class="mosaic__icon" src="assets/game-1.png" alt="[[Game 1 name]]" width="120" height="120"></li>
+                <li class="mosaic__item"><img class="mosaic__icon" src="assets/game-2.png" alt="[[Game 2 name]]" width="120" height="120"></li>
+                <li class="mosaic__item"><img class="mosaic__icon" src="assets/game-3.png" alt="[[Game 3 name]]" width="120" height="120"></li>
+                <li class="mosaic__item"><img class="mosaic__icon" src="assets/game-4.png" alt="[[Game 4 name]]" width="120" height="120"></li>
+                <li class="mosaic__item"><img class="mosaic__icon" src="assets/game-5.png" alt="[[Game 5 name]]" width="120" height="120"></li>
+                <li class="mosaic__item"><img class="mosaic__icon" src="assets/game-6.png" alt="[[Game 6 name]]" width="120" height="120"></li>
+            </ul>
+
+            <!-- (c) SIMULATIONS / WORK SAMPLES --------------------------------- -->
             <h3 class="portfolio__subtitle">Simulations &amp; work samples</h3>
             <!--
-              Each sample is an <article>: a self-contained, independently distributable
-              piece of content (the slides' definition). A <figure> pairs the media with
-              a <figcaption> caption — the semantic way to caption an image or video.
+              Each sample is an <article> (self-contained content). A <figure> pairs the
+              media with its <figcaption>. Screenshots and a video, placeholders for now.
             -->
             <div class="cards">
                 <article class="card">
                     <figure class="card__figure">
-                        <img class="card__media" src="assets/sim-1.png" alt="[[Describe what this screenshot shows]]" width="640" height="360">
-                        <figcaption class="card__caption">[[Short caption for this simulation.]]</figcaption>
+                        <img class="card__media" src="assets/sim-1.png" alt="[[Describe what this economy simulation screenshot shows]]" width="640" height="360">
+                        <figcaption class="card__caption">[[Short caption — e.g. Sinks &amp; faucets model for a Match-3 live game.]]</figcaption>
                     </figure>
                 </article>
 
                 <article class="card">
                     <figure class="card__figure">
-                        <!--
-                          <video> is native HTML (no JS). controls = play/pause UI.
-                          poster = the still image shown before play. Provide a text
-                          fallback for very old browsers between the tags.
-                        -->
+                        <!-- <video> is native HTML (no JS). controls = play/pause UI; poster = still frame. -->
                         <video class="card__media" controls poster="assets/sim-2-poster.png" width="640" height="360">
                             <source src="assets/sim-2.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <figcaption class="card__caption">[[Short caption for this video.]]</figcaption>
+                        <figcaption class="card__caption">[[Short caption — e.g. Walkthrough of a pricing / offer simulation.]]</figcaption>
                     </figure>
                 </article>
             </div>
@@ -228,34 +206,40 @@
 
         <!--
           -------------------------------- CONTACT --------------------------------
-          A clear call to action. The email is a mailto: link so a click opens the
-          user's mail app. Social links come with the footer.
+          The conversion point. Two low-friction ways to reach out: email and WhatsApp
+          (no phone calls). Both are plain links — no JavaScript needed.
         -->
         <section id="contact" class="section contact" aria-labelledby="contact-title">
             <p class="section__eyebrow">Contact</p>
-            <h2 id="contact-title" class="section__title">[[Contact section headline]]</h2>
-            <p class="contact__lead">[[One line inviting people to reach out.]]</p>
-            <a class="button button--primary" href="mailto:[[your-email]]">[[your-email]]</a>
+            <h2 id="contact-title" class="section__title">Have a game that needs an economy?</h2>
+            <p class="contact__lead">
+                I'm available for freelance and consulting — economy design, monetization
+                audits, and data-driven live-ops. Let's talk.
+            </p>
+
+            <div class="contact__actions">
+                <!-- mailto: opens the visitor's email app pre-addressed to Diego. -->
+                <a class="button button--primary" href="mailto:diego@i21ecodesign.com">diego@i21ecodesign.com</a>
+                <!--
+                  WhatsApp click-to-chat link. wa.me/<countrycode><number> with no spaces,
+                  plus signs or dashes. 34 = Spain. Opens WhatsApp with a chat to Diego.
+                -->
+                <a class="button button--whatsapp" href="https://wa.me/34653931767" target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a>
+            </div>
         </section>
 
     </main>
 
     <!--
       ============================== FOOTER ==============================
-      <footer> = closing info for the page: copyright and social links.
-      The year is written by hand (2026) because auto-updating it needs JS,
-      which this project intentionally does not use.
+      Closing info: copyright and links. Year is hardcoded (auto-updating needs JS).
     -->
     <footer class="site-footer">
-        <p class="site-footer__copy">&copy; 2026 [[Your Name]]. All rights reserved.</p>
-        <ul class="site-footer__social" aria-label="Social links">
-            <li><a class="site-footer__link" href="[[linkedin-url]]" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a class="site-footer__link" href="[[x-url]]" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
+        <p class="site-footer__copy">&copy; 2026 Diego Fuentes Lamoneda. All rights reserved.</p>
+        <ul class="site-footer__social" aria-label="Elsewhere">
+            <li><a class="site-footer__link" href="https://www.linkedin.com/in/dflamoneda" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a class="site-footer__link" href="mailto:diego@i21ecodesign.com">Email</a></li>
         </ul>
-        <!--
-          target="_blank" opens external links in a new tab;
-          rel="noopener noreferrer" is a security best practice for such links.
-        -->
     </footer>
 
 </body>

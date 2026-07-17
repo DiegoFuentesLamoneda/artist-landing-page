@@ -63,15 +63,18 @@ artist-landing-page/
 
 | # | Section    | Semantic tag                    | Content |
 |---|------------|---------------------------------|---------|
-| 1 | Hero/Cover | `<section>` (the "book cover")  | Name, role, one-line pitch, 2 CTA buttons, scroll cue |
-| 2 | About      | `<section>`                     | Short bio paragraph + skills list |
-| 3 | Career     | `<section>` w/ `<ol>` timeline  | Roles at studios, dates, `<time>` |
-| 4 | Portfolio  | `<section>` w/ two blocks       | (a) games mosaic — grid of `<img>` icons; (b) `<article>` cards with simulation screenshots (`<figure>`/`<figcaption>`) and `<video controls>` |
-| 5 | Contact    | `<section>`                     | Email CTA (`mailto:`) + social links |
-|   | Footer     | `<footer>`                      | Copyright + social links |
+| 1 | Hero/Cover | `<section>` (the "book cover")  | Role eyebrow, value-prop `h1`, pitch, 2 CTA buttons, **credibility stat strip**, scroll cue |
+| 2 | About      | `<section>`                     | Short bio (2 paragraphs) + skills list. **Replaces a Career section** — this is a portfolio, not a CV. |
+| 3 | Portfolio  | `<section>` w/ three blocks     | (a) **studios & companies** logo mosaic; (b) **games shipped** icon mosaic; (c) `<article>` cards with simulation screenshots (`<figure>`/`<figcaption>`) and `<video controls>` |
+| 4 | Contact    | `<section>`                     | Email CTA (`mailto:`) + **WhatsApp** CTA (`wa.me`, no phone calls) |
+|   | Footer     | `<footer>`                      | Copyright + LinkedIn + email |
 
-Nav bar (`<header>` > `<nav>`) links to: About · Career · Portfolio · Contact, plus a brand
+Nav bar (`<header>` > `<nav>`) links to: About · Portfolio · Contact, plus a brand
 link back to the top. A "skip to content" link precedes it for keyboard/screen-reader users.
+
+**Note:** There is deliberately **no Career/timeline section** — the goal is lead-generation
+for freelance/consulting, so the site showcases *games & studios worked with* rather than a
+role-by-role CV.
 
 ## Execution — split into blocks, one git commit per block
 
@@ -100,8 +103,8 @@ Each block is explained as we go and the code is commented so anyone can follow 
   `min-height: 100vh` sections, hero layout.
   → *commit: "style: build navbar and full-height section layout"*
 
-- **Block 5 — Components (BEM).** Buttons, skills list, career timeline, games mosaic
-  (CSS Grid), portfolio cards. Reusable, DRY, BEM-named.
+- **Block 5 — Components (BEM).** Buttons (primary / ghost / whatsapp), stat strip, skills
+  list, logo & game mosaics (CSS Grid), portfolio cards. Reusable, DRY, BEM-named.
   → *commit: "style: add reusable BEM components"*
 
 - **Block 6 — Responsive + accessibility + SEO finish.** `min-width` media queries for
@@ -139,8 +142,8 @@ Your name · current + past studios and dates · game titles (for the mosaic) ·
 links · whether you have screenshots/videos ready or want placeholders for now.
 
 ## Progress log
-- [ ] Block 0 — Project & git setup
-- [ ] Block 1 — Semantic HTML skeleton
+- [x] Block 0 — Project & git setup
+- [x] Block 1 — Semantic HTML skeleton
 - [ ] Block 2 — Content
 - [ ] Block 3 — CSS foundation
 - [ ] Block 4 — Layout (nav + full-height + hero)
