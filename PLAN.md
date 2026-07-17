@@ -144,8 +144,8 @@ links · whether you have screenshots/videos ready or want placeholders for now.
 ## Progress log
 - [x] Block 0 — Project & git setup
 - [x] Block 1 — Semantic HTML skeleton
-- [ ] Block 2 — Content
-- [ ] Block 3 — CSS foundation
+- [x] Block 2 — Content
+- [x] Block 3 — CSS foundation
 - [ ] Block 4 — Layout (nav + full-height + hero)
 - [ ] Block 5 — Components (BEM)
 - [ ] Block 6 — Responsive + a11y + SEO

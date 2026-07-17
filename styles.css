@@ -1,12 +1,202 @@
-/* ============================================================
-   styles.css — the single stylesheet for the whole site.
+/* ============================================================================
+   styles.css — single stylesheet for the whole site.
 
-   Created empty in Block 0. Styling is added in later blocks:
-     - Block 3: CSS reset + design tokens (variables) + base styles
-     - Block 4: layout (navbar, full-height sections, hero)
-     - Block 5: reusable BEM components
-     - Block 6: responsive media queries + accessibility polish
-     - Block 7: subtle animations
+   TABLE OF CONTENTS
+     1. Site style settings (colors, fonts, spacing)   ← Block 3
+     2. Modern CSS reset                ← Block 3
+     3. Base elements & typography      ← Block 3
+     4. Layout (nav, sections, hero)    ← Block 4 (added later)
+     5. Components (BEM)                ← Block 5 (added later)
+     6. Responsive + accessibility      ← Block 6 (added later)
+     7. Motion / animations             ← Block 7 (added later)
 
-   See PLAN.md for the full roadmap.
-   ============================================================ */
+   Approach: MOBILE-FIRST. Base rules target small screens; larger screens get
+   enhancements via `@media (min-width: …)` queries added in Block 6.
+   Naming: BEM (block__element--modifier). Values come from the site style
+   settings in section 1, so nothing is repeated (DRY).
+   ============================================================================ */
+
+
+/* ============================================================================
+   1. SITE STYLE SETTINGS  (colors, fonts, spacing)
+   The single place that defines the site's look. Every colour, font size and
+   spacing value lives here once; the rest of the stylesheet just reuses them
+   via var(--name). Change a value here → it updates everywhere on the site.
+   (Developers call these "CSS variables" / "design tokens".)
+   ============================================================================ */
+:root {
+    /* --- Color palette (dark theme) ------------------------------------------
+       Chosen for a modern, "games industry" feel and checked for WCAG AA
+       contrast (>= 4.5:1 for body text) against the dark backgrounds. */
+    --color-bg:          #0b1020;   /* page background (deep navy)              */
+    --color-bg-alt:      #0f1628;   /* alternating section background          */
+    --color-surface:     #161d33;   /* cards, raised surfaces                  */
+    --color-border:      #27314f;   /* hairline borders / dividers             */
+
+    --color-text:        #eef2f8;   /* primary text (near-white) — high contrast */
+    --color-text-muted:  #aab7cd;   /* secondary text — still AA on the bg     */
+
+    --color-accent:      #5b93ff;   /* brand accent (electric blue)            */
+    --color-accent-strong:#3f7cff;  /* accent hover / stronger state           */
+    --color-accent-soft: #1b2748;   /* faint accent-tinted fill                */
+    --color-money:       #7ee787;   /* secondary accent (economy green)        */
+    --color-whatsapp:    #25d366;   /* WhatsApp brand green                    */
+    --color-on-accent:   #06122e;   /* text placed on top of an accent fill    */
+
+    /* --- Typography ----------------------------------------------------------
+       System font stack: fast, self-contained, no external download. It uses
+       whatever native UI font the visitor's OS provides. */
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+                 "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+
+    /* Modular font-size scale. Hero/section titles use clamp() so they grow
+       fluidly with the viewport (small on phones, large on desktop). */
+    --fs-sm:    0.875rem;                       /* 14px — small labels          */
+    --fs-base:  1rem;                           /* 16px — body                  */
+    --fs-md:    1.125rem;                       /* 18px — lead paragraphs       */
+    --fs-lg:    1.375rem;                       /* 22px — sub-headings          */
+    --fs-xl:    clamp(1.75rem, 4vw, 2.5rem);    /* section titles (h2)          */
+    --fs-2xl:   clamp(2.5rem, 7vw, 4.25rem);    /* hero title (h1)              */
+
+    --lh-tight: 1.15;   /* line-height for headings */
+    --lh-body:  1.65;   /* line-height for readable body text */
+
+    /* --- Spacing scale (consistent rhythm) ----------------------------------- */
+    --space-2xs: 0.25rem;
+    --space-xs:  0.5rem;
+    --space-sm:  0.75rem;
+    --space-md:  1rem;
+    --space-lg:  1.5rem;
+    --space-xl:  2.5rem;
+    --space-2xl: 4rem;
+
+    /* --- Radii, borders, shadows --------------------------------------------- */
+    --radius-sm:   6px;
+    --radius-md:   12px;
+    --radius-lg:   20px;
+    --radius-pill: 999px;
+    --shadow-md:   0 10px 30px rgba(0, 0, 0, 0.35);
+
+    /* --- Layout & motion ----------------------------------------------------- */
+    --container: 1100px;                /* max content width, centered          */
+    --transition: 200ms ease;           /* default transition for hovers        */
+}
+
+
+/* ============================================================================
+   2. MODERN CSS RESET
+   Strip inconsistent browser defaults so we build on a predictable baseline.
+   ============================================================================ */
+
+/* border-box makes width/height include padding & border — far easier to reason about. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Remove default margins the browser adds to headings, paragraphs, lists, etc. */
+* {
+    margin: 0;
+}
+
+/* Let the page fill the viewport and enable smooth in-page anchor scrolling. */
+html {
+    height: 100%;
+    scroll-behavior: smooth;
+    /* scroll-padding offsets the sticky header so anchored sections aren't hidden under it. */
+    scroll-padding-top: 5rem;
+}
+
+body {
+    min-height: 100%;
+    line-height: var(--lh-body);
+    -webkit-font-smoothing: antialiased;   /* crisper text on WebKit/Blink */
+    text-rendering: optimizeLegibility;
+}
+
+/* Media should never overflow its container; block removes the baseline gap under images. */
+img,
+picture,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Form/interactive elements should inherit the page font instead of their own defaults. */
+input,
+button,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+/* Reset list styling; individual components opt back in where a marker is wanted. */
+ul,
+ol {
+    list-style: none;
+    padding: 0;
+}
+
+/* Links: remove underline by default; color handled in the base section below. */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Long words / URLs wrap instead of overflowing on narrow screens. */
+p,
+h1,
+h2,
+h3 {
+    overflow-wrap: break-word;
+}
+
+
+/* ============================================================================
+   3. BASE ELEMENTS & TYPOGRAPHY
+   The default look of raw HTML elements — the dark theme lives here.
+   Components (Block 5) only add what's specific to them.
+   ============================================================================ */
+body {
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+/* Headings share a tight line-height and bold weight; sizes set per level. */
+h1,
+h2,
+h3 {
+    line-height: var(--lh-tight);
+    font-weight: 700;
+    letter-spacing: -0.01em;   /* subtle tightening reads better at large sizes */
+}
+
+h1 { font-size: var(--fs-2xl); }
+h2 { font-size: var(--fs-xl); }
+h3 { font-size: var(--fs-lg); }
+
+/* Muted, readable paragraphs by default; specific sections can override. */
+p {
+    color: var(--color-text-muted);
+    max-width: 65ch;   /* keep line length comfortable to read */
+}
+
+/* Base link styling (used for footer/inline links; buttons are styled in Block 5). */
+a {
+    color: var(--color-accent);
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--color-accent-strong);
+}
+
+/* Strong accent for the JS-free "money/economy" green used in a few highlights. */
+.accent {
+    color: var(--color-accent);
+}
