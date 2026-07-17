@@ -1,0 +1,24 @@
+# ─────────────────────────────────────────────────────────────
+# .gitignore — files git should NOT track.
+# This is a pure HTML/CSS project (no build step, no dependencies),
+# so we only ignore operating-system and editor junk files.
+# ─────────────────────────────────────────────────────────────
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Editor / IDE settings
+# NOTE: .vscode/ is intentionally NOT ignored — the template ships a
+# .vscode/settings.json (and mascot image) that are part of the project.
+.idea/
+*.swp
+
+# Claude Code local tooling config
+.claude/
+
+# Logs
+*.log

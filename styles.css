@@ -1,0 +1,12 @@
+/* ============================================================
+   styles.css — the single stylesheet for the whole site.
+
+   Created empty in Block 0. Styling is added in later blocks:
+     - Block 3: CSS reset + design tokens (variables) + base styles
+     - Block 4: layout (navbar, full-height sections, hero)
+     - Block 5: reusable BEM components
+     - Block 6: responsive media queries + accessibility polish
+     - Block 7: subtle animations
+
+   See PLAN.md for the full roadmap.
+   ============================================================ */
