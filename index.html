@@ -185,36 +185,20 @@
 
         <!--
           ------------------------------- PORTFOLIO -------------------------------
-          The heart of the site: the games and studios worked with, plus samples.
-          Three blocks:
-            (a) Studios & companies — a mosaic of company logos.
-            (b) Games shipped        — a mosaic of game icons.
-            (c) Simulations          — cards with screenshots / videos.
+          This section shows the WORK: things Diego has actually done. (The
+          companies he's worked for already appear in the trust bar under the
+          hero, so they're intentionally not repeated here.)
+          Two blocks:
+            (a) Games shipped — a mosaic of game icons.
+            (b) Simulations   — cards with screenshots / videos.
           Images are placeholders in assets/ for now (easy to swap later).
         -->
         <section id="portfolio" class="section portfolio" aria-labelledby="portfolio-title">
             <p class="section__eyebrow">Portfolio</p>
-            <h2 id="portfolio-title" class="section__title">Games &amp; studios I've worked with.</h2>
+            <h2 id="portfolio-title" class="section__title">A selection of my work.</h2>
 
-            <!-- (a) STUDIOS & COMPANIES ---------------------------------------- -->
-            <h3 class="portfolio__subtitle">Studios &amp; companies</h3>
-            <!--
-              A mosaic of logos = a list of images. Every <img> needs alt text; for a
-              logo, the alt is the company name. Real names are used (from the CV);
-              swap each src for the real logo file in assets/ when ready.
-            -->
-            <ul class="mosaic mosaic--logos" aria-label="Studios and companies I have worked with">
-                <li class="mosaic__item"><img class="mosaic__logo" src="assets/studio-ea.png"             alt="Electronic Arts"    width="160" height="80"></li>
-                <li class="mosaic__item"><img class="mosaic__logo" src="assets/studio-dapper.png"         alt="Dapper Labs"        width="160" height="80"></li>
-                <li class="mosaic__item"><img class="mosaic__logo" src="assets/studio-illuvium.png"       alt="Illuvium"           width="160" height="80"></li>
-                <li class="mosaic__item"><img class="mosaic__logo" src="assets/studio-gameplay-galaxy.png" alt="Gameplay Galaxy"   width="160" height="80"></li>
-                <li class="mosaic__item"><img class="mosaic__logo" src="assets/studio-nexxyo.png"         alt="Nexxyo Labs"        width="160" height="80"></li>
-                <li class="mosaic__item"><img class="mosaic__logo" src="assets/studio-lab-cave.png"       alt="Lab Cave"           width="160" height="80"></li>
-                <li class="mosaic__item"><img class="mosaic__logo" src="assets/studio-vpg.png"            alt="Village People Games" width="160" height="80"></li>
-            </ul>
-
-            <!-- (b) GAMES SHIPPED ---------------------------------------------- -->
-            <h3 class="portfolio__subtitle">Games I've shipped</h3>
+            <!-- (a) GAMES SHIPPED — a mosaic of game icons. -------------------- -->
+            <h3 class="portfolio__subtitle">Some of the games I've shipped</h3>
             <!-- Replace src + alt with real game icons/names as you add them to assets/. -->
             <ul class="mosaic mosaic--games" aria-label="A selection of games I have shipped">
                 <li class="mosaic__item"><img class="mosaic__icon" src="assets/game-1.png" alt="[[Game 1 name]]" width="120" height="120"></li>
@@ -225,7 +209,7 @@
                 <li class="mosaic__item"><img class="mosaic__icon" src="assets/game-6.png" alt="[[Game 6 name]]" width="120" height="120"></li>
             </ul>
 
-            <!-- (c) SIMULATIONS / WORK SAMPLES --------------------------------- -->
+            <!-- (b) SIMULATIONS / WORK SAMPLES --------------------------------- -->
             <h3 class="portfolio__subtitle">Simulations &amp; work samples</h3>
             <!--
               Each sample is an <article> (self-contained content). A <figure> pairs the
