@@ -439,3 +439,36 @@ a:hover {
     filter: grayscale(0);
     opacity: 1;
 }
+
+/* --- About layout (bio + photo) -------------------------------------------
+   The photo, bio and skills sit in a row that wraps to a stack on small
+   screens (mobile-first: they start stacked, flex-wrap keeps them so until
+   there's room). */
+.about__body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-xl);
+    margin-top: var(--space-md);
+}
+
+/* The portrait: a fixed-ish column that can shrink; the bio takes the rest. */
+.about__portrait {
+    margin: 0;                                   /* <figure> has a default margin */
+    flex: 1 1 220px;
+    max-width: 300px;
+}
+
+/* The photo was shot on white; a rounded frame + border + shadow turns that
+   white backdrop into a clean, intentional "studio card". */
+.about__photo {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    background-color: #fff;                       /* matches the photo's own backdrop */
+}
+
+/* Give the text and skills sensible flex sizes so the row balances. */
+.about__text  { flex: 3 1 320px; }
+.about__skills { flex: 1 1 200px; }
