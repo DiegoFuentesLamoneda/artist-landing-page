@@ -20,6 +20,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Performance: the hero banner is the Largest Contentful Paint element
+         (it's the video's poster + hero background). Preloading it with high
+         priority makes it paint as early as possible, which is the single
+         biggest lever on the PageSpeed score. -->
+    <link rel="preload" as="image" href="assets/economy-world-banner.jpg" fetchpriority="high">
+
     <!-- ======================= SEO / METADATA =======================
          Absolute URLs use the live PRIMARY domain https://i21ecodesign.com/
          (the apex; www.i21ecodesign.com redirects to it on Netlify). They must
@@ -40,7 +46,7 @@
     <meta property="og:title" content="Diego Fuentes Lamoneda · Senior Economy Designer">
     <meta property="og:description" content="12+ years turning player data into free-to-play game economies that scale. Available for freelance and consulting.">
     <meta property="og:url" content="https://i21ecodesign.com/">
-    <meta property="og:image" content="https://i21ecodesign.com/assets/economy-world-banner.png">
+    <meta property="og:image" content="https://i21ecodesign.com/assets/economy-world-banner.jpg">
     <meta property="og:image:alt" content="Diego Fuentes Lamoneda in a stylised game-economy world of coins, gems and chests">
     <meta property="og:locale" content="en_US">
 
@@ -48,7 +54,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Diego Fuentes Lamoneda · Senior Economy Designer">
     <meta name="twitter:description" content="12+ years turning player data into free-to-play game economies that scale.">
-    <meta name="twitter:image" content="https://i21ecodesign.com/assets/economy-world-banner.png">
+    <meta name="twitter:image" content="https://i21ecodesign.com/assets/economy-world-banner.jpg">
 
     <!--
       Schema.org structured data as JSON-LD. This is DECLARATIVE DATA, not
@@ -64,7 +70,7 @@
       "jobTitle": "Senior Economy Designer",
       "description": "Senior Economy Designer and data analyst with 12+ years in free-to-play mobile games, specialising in currency design, monetization and data-driven live-ops.",
       "url": "https://i21ecodesign.com/",
-      "image": "https://i21ecodesign.com/assets/diego-profile.png",
+      "image": "https://i21ecodesign.com/assets/diego-profile.jpg",
       "email": "mailto:diego@i21ecodesign.com",
       "telephone": "+34653931767",
       "sameAs": [
@@ -120,7 +126,7 @@
               text keeps its WCAG-AA contrast.
             -->
             <video class="hero__video" autoplay muted loop playsinline
-                   poster="assets/economy-world-banner.png" aria-hidden="true" tabindex="-1">
+                   poster="assets/economy-world-banner.jpg" aria-hidden="true" tabindex="-1">
                 <source src="assets/hero-background.mp4" type="video/mp4">
             </video>
             <div class="hero__overlay" aria-hidden="true"></div>
@@ -183,12 +189,12 @@
         <aside class="trustbar" aria-label="Companies I have worked with">
             <p class="trustbar__label">Trusted by teams at</p>
             <ul class="trustbar__list">
-                <li class="trustbar__item"><img class="trustbar__logo" src="assets/Electronic_Arts_logo_black.svg_.png"     alt="Electronic Arts"></li>
-                <li class="trustbar__item"><img class="trustbar__logo" src="assets/dapperlabsLogo.png"                     alt="Dapper Labs"></li>
-                <li class="trustbar__item"><img class="trustbar__logo" src="assets/illuviumlogo_freelogovectors.net_.png"  alt="Illuvium"></li>
-                <li class="trustbar__item"><img class="trustbar__logo" src="assets/gameplayGalaxyLogo.png"                 alt="Gameplay Galaxy"></li>
-                <li class="trustbar__item"><img class="trustbar__logo" src="assets/LCGamesLogo.png"                        alt="Lab Cave"></li>
-                <li class="trustbar__item"><img class="trustbar__logo" src="assets/ZeptoLabLogo.png"                       alt="ZeptoLab"></li>
+                <li class="trustbar__item"><img class="trustbar__logo" loading="lazy" src="assets/Electronic_Arts_logo_black.svg_.png"     alt="Electronic Arts"></li>
+                <li class="trustbar__item"><img class="trustbar__logo" loading="lazy" src="assets/dapperlabsLogo.png"                     alt="Dapper Labs"></li>
+                <li class="trustbar__item"><img class="trustbar__logo" loading="lazy" src="assets/illuviumlogo_freelogovectors.net_.png"  alt="Illuvium"></li>
+                <li class="trustbar__item"><img class="trustbar__logo" loading="lazy" src="assets/gameplayGalaxyLogo.png"                 alt="Gameplay Galaxy"></li>
+                <li class="trustbar__item"><img class="trustbar__logo" loading="lazy" src="assets/LCGamesLogo.png"                        alt="Lab Cave"></li>
+                <li class="trustbar__item"><img class="trustbar__logo" loading="lazy" src="assets/ZeptoLabLogo.png"                       alt="ZeptoLab"></li>
             </ul>
         </aside>
 
@@ -214,7 +220,7 @@
                   <figure> and carries descriptive alt text for screen readers.
                 -->
                 <figure class="about__portrait">
-                    <img class="about__photo" src="assets/diego-profile.png"
+                    <img class="about__photo" src="assets/diego-profile.jpg" loading="lazy"
                          alt="Diego Fuentes Lamoneda, smiling, in a navy blazer" width="420" height="560">
                 </figure>
 

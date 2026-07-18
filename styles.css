@@ -26,7 +26,7 @@
    ============================================================================ */
 :root {
     /* --- Color palette (game-economy theme) ----------------------------------
-       Drawn from the "economy world" banner (assets/economy-world-banner.png):
+       Drawn from the "economy world" banner (assets/economy-world-banner.jpg):
        a deep-violet world lit by holographic-blue UI, gold coins and magenta
        gems. All body-text colours are checked for WCAG AA contrast (>= 4.5:1)
        against the dark backgrounds. */
@@ -344,7 +344,7 @@ button:focus-visible {
                                                     trust-bar logos peek in without scrolling */
     /* Static fallback: the banner shows if the video can't play (or is hidden
        for reduced-motion users below). The overlay still sits on top of it. */
-    background: var(--color-bg) url("assets/economy-world-banner.png") center / cover no-repeat;
+    background: var(--color-bg) url("assets/economy-world-banner.jpg") center / cover no-repeat;
 }
 
 /* Respect visitors who ask their OS for less motion: hide the moving video and
