@@ -204,6 +204,17 @@ a:hover {
     color: var(--color-accent);
 }
 
+/* --- Keyboard focus -------------------------------------------------------
+   :focus-visible shows a clear ring ONLY for keyboard (not mouse) users, so the
+   interface stays clean for pointer users while remaining fully navigable by
+   keyboard. Applied to every interactive element. */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--color-accent-strong);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
 
 /* ============================================================================
    4. LAYOUT  (navigation bar, full-height sections, hero)
@@ -765,3 +776,34 @@ a:hover {
 .deco--c1 { top: 16%;    left: 8%;   font-size: 3.2rem; --rot: 10deg;  animation-delay: 0.3s; }
 .deco--c2 { bottom: 16%; right: 9%;  font-size: 3.6rem; --rot: -10deg; animation-delay: 1s;   }
 .deco--c3 { top: 40%;    right: 24%; font-size: 2.3rem; --rot: 6deg;   animation-delay: 1.7s; }
+
+
+/* ============================================================================
+   7. RESPONSIVE ENHANCEMENTS  (min-width, mobile-first)
+   Everything above is written mobile-first: it already reflows on any width via
+   flex-wrap + clamp() (single column on phones → multi-column with room). These
+   min-width queries only add polish where larger screens have space to spare.
+   ============================================================================ */
+
+/* Tablet and up: lead paragraphs can breathe a little larger. */
+@media (min-width: 768px) {
+    .hero__lead {
+        font-size: var(--fs-lg);
+    }
+}
+
+/* Desktop: a touch larger body text improves readability on wide screens. */
+@media (min-width: 1024px) {
+    :root {
+        --fs-base: 1.0625rem;                    /* ~17px */
+    }
+}
+
+/* Very small phones: keep the decorations from crowding the text by shrinking
+   and thinning them a bit. */
+@media (max-width: 30rem) {
+    .deco {
+        font-size: 2.4rem;
+        opacity: 0.2;
+    }
+}
