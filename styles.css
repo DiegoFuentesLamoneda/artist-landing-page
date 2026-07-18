@@ -497,6 +497,62 @@ a:hover {
 .about__text  { flex: 3 1 320px; }
 .about__skills { flex: 1 1 200px; }
 
+/* Bio bullets: short, scannable points instead of a paragraph wall. Each gets a
+   gold gem marker (on-theme, more dynamic than a plain dot). */
+.about__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin: var(--space-md) 0;
+    max-width: 60ch;
+}
+
+.about__list li {
+    position: relative;
+    padding-left: 1.6rem;                        /* room for the marker */
+    color: var(--color-text-muted);
+}
+
+.about__list li::before {
+    content: "◆";                                /* gem-like bullet */
+    position: absolute;
+    left: 0;
+    top: 0.05em;
+    color: var(--color-gold);
+    font-size: 0.8em;
+}
+
+/* Highlighted, clickable closing statement. It reads as a call-out and links
+   straight to WhatsApp (same action as the WhatsApp button). */
+.callout {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    border: 1px solid var(--color-accent);
+    border-left-width: 4px;                      /* accent bar down the side */
+    border-radius: var(--radius-md);
+    background-color: var(--color-accent-soft);
+    color: var(--color-text);
+    font-size: var(--fs-md);
+    font-weight: 600;
+    max-width: 60ch;
+    transition: transform var(--transition), background-color var(--transition),
+                border-color var(--transition);
+}
+
+.callout:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-accent-strong);
+    color: var(--color-text);                    /* keep readable (overrides link hover) */
+}
+
+.callout__icon {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
 
 /* ============================================================================
    5. COMPONENTS  (BEM)
@@ -606,11 +662,20 @@ a:hover {
 }
 
 .skills__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
     padding: var(--space-2xs) var(--space-md);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
     background-color: var(--color-surface);
     font-size: var(--fs-sm);
+}
+
+/* The little emoji icon that leads each chip. */
+.skills__icon {
+    font-size: 1rem;
+    line-height: 1;
 }
 
 /* (The Portfolio section — game mosaic and simulation cards — was removed to
