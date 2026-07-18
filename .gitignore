@@ -22,3 +22,7 @@ Desktop.ini
 
 # Logs
 *.log
+
+# Deploy build folder (a clean copy of the site for drag-and-drop hosting;
+# regenerated from index.html + styles.css + assets/, so not tracked).
+dist/
